@@ -30,13 +30,15 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 # FONCTIONS DE HACHAGE ET DE CRÉATION DE TOKEN
 # ==========================================
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Vérifie si le mot de passe en clair correspond au mot de passe haché"""
-    return pwd_context.verify(plain_password, hashed_password)
+def veify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verifie que le mot de passe en clair correspond au mot de passe haché"""
+    #On force passlib a triter le mot de passe en utf-8 pour eviter les bug des 72 bytes
+    return pwd_context.verify(plain_password.encode("utf-8"),hashed_password)
 
 def get_password_hash(password: str) -> str:
-    """Génère un hash Bcrypt à partir d'un mot de passe en clair"""
-    return pwd_context.hash(password)
+    """Genere un hash Bcrypt a partir d'un mot de passe en clair"""
+    #On applique le meme encodage ici lors de la ceation du hash
+    return pwd_context.hash(password.encode("utf-8"))
 
 def create_access_token(subject: Union[str, Any], expires_delta: timedelta = None) -> str:
     """Génère un token de sécurité JWT signé"""

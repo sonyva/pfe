@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from App.database import engine
 from App.models import user as user_model
 from App.routers import auth, rooms
-from backend.App.models import reservation # Importe le nouveau routeur
-from App import init_db
+from App.routers import reservation # Importe le nouveau routeur
+import init_db
 app = FastAPI(title="Gestion Hôtelière API")
 
 @app.on_event("startup")
