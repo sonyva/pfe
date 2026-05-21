@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
-from App.models.room import RoomStatus
+from App.models.rooms import RoomStatus
 
 class RoomBase(BaseModel):
     room_number: str
